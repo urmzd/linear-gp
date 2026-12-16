@@ -100,8 +100,8 @@ Each individual is a sequence of register-machine instructions. Programs operate
 <br>
 
 ```bash
-# Terminal GIFs (requires teasr: cargo install teasr-cli)
-teasr showme
+# Terminal GIFs (requires anyshot: cargo install anyshot)
+anyshot showme
 
 # Plotters charts (run all four experiments first)
 lgp run iris_baseline --override hyperparameters.seed=42
