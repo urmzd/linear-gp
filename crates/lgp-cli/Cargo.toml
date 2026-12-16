@@ -4,6 +4,8 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 description = "CLI for Linear Genetic Programming experiments"
+keywords = ["genetic-programming", "evolutionary", "reinforcement", "machine-learning", "lgp"]
+categories = ["command-line-utilities", "science", "algorithms"]
 license = "Apache-2.0"
 repository = "https://github.com/urmzd/linear-gp"
 
