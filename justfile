@@ -33,9 +33,9 @@ fmt:
 check-fmt:
     cargo fmt --all -- --check
 
-# Record showcase with teasr
+# Record showcase with anyshot
 record:
-    teasr showme
+    anyshot showme
 
 # Quality gate: format + lint + test
 check: check-fmt lint test
