@@ -7,7 +7,7 @@
     &middot;
     <a href="https://github.com/urmzd/linear-gp/issues">Report Bug</a>
     &middot;
-    <a href="https://github.com/urmzd/linear-gp/tree/main/outputs">Experiments</a>
+    <a href="#output-structure">Experiment outputs</a>
   </p>
 </p>
 
@@ -161,8 +161,8 @@ curl -fsSL https://raw.githubusercontent.com/urmzd/linear-gp/main/install.sh | s
 You can pin a version or change the install directory:
 
 ```bash
-LGP_VERSION=v1.0.0 LGP_INSTALL_DIR=~/.local/bin \
-  curl -fsSL https://raw.githubusercontent.com/urmzd/linear-gp/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/urmzd/linear-gp/main/install.sh |
+  LGP_VERSION=v1.8.0 LGP_INSTALL_DIR="$HOME/.local/bin" sh
 ```
 
 **From source:**

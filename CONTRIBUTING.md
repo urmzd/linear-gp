@@ -45,9 +45,9 @@ cargo test
 - Install the Rust plugin
 - Enable rustfmt on save
 
-### Pre-commit Hooks
+### Local checks
 
-Git hooks are managed by `sr`. See `sr.yaml` for configuration.
+Run `just check` before committing. The release workflow uses [sr.yaml](sr.yaml) to map commit types to version bumps.
 
 ## Code Style
 
