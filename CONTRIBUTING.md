@@ -18,7 +18,7 @@ Ensure you have the following installed:
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| Rust | 1.70+ | Core framework |
+| Rust | 1.90+ | Core framework |
 
 ### Initial Setup
 
@@ -131,14 +131,14 @@ pub fn run_experiment(name: &str) -> Result<()> {
 cargo test
 
 # Run tests for specific crate
-cargo test -p lgp
+cargo test -p lgp-core
 cargo test -p lgp
 
 # Run tests with output
 cargo test -- --nocapture
 
 # Run specific test suite
-cargo test -p lgp iris
+cargo test -p lgp-core iris
 
 # Run benchmarks
 cargo bench

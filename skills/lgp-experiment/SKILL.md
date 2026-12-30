@@ -80,9 +80,21 @@ This section explains how to add new problem domains, custom genetic operators, 
 Here's a minimal example - a classifier that predicts if a number is positive:
 
 ```rust
-use lgp::core::{environment::State, engines::*};
+use lgp::core::engines::{
+    breed_engine::BreedEngine,
+    core_engine::Core,
+    fitness_engine::FitnessEngine,
+    freeze_engine::FreezeEngine,
+    generate_engine::{Generate, GenerateEngine},
+    mutate_engine::MutateEngine,
+    reset_engine::{Reset, ResetEngine},
+    status_engine::StatusEngine,
+};
+use lgp::core::environment::State;
+use lgp::core::program::{Program, ProgramGeneratorParameters};
 
 // 1. Define your state (the data)
+#[derive(Clone)]
 pub struct SignState {
     values: Vec<(f64, usize)>,  // (input, expected_class)
     idx: usize,
@@ -207,7 +219,7 @@ The `Core` trait defines all components for a problem domain:
 pub trait Core {
     type Individual: Ord + Clone + Send + Sync + Serialize + DeserializeOwned;
     type ProgramParameters: Copy + Send + Sync + Clone + Serialize + DeserializeOwned + Args;
-    type State: State;
+    type State: State + Clone + Send + Sync;
     type FitnessMarker;  // Empty type to select fitness implementation
     type Generate: Generate<Self::ProgramParameters, Self::Individual> + Generate<(), Self::State>;
     type Fitness: Fitness<Self::Individual, Self::State, Self::FitnessMarker>;
@@ -239,6 +251,7 @@ pub struct XorInput {
 }
 
 /// Iterator over XOR dataset
+#[derive(Clone)]
 pub struct XorState {
     data: Vec<XorInput>,
     idx: usize,
@@ -345,9 +358,15 @@ The config system uses TOML files in the `configs/` directory. To add a new expe
 
    ```toml
    # configs/xor_lgp/default.toml
-   [experiment]
    name = "xor_lgp"
    environment = "xor"
+
+   [metadata]
+   version = "1.0.0"
+
+   [problem]
+   n_inputs = 2
+   n_actions = 2
 
    [hyperparameters]
    population_size = 50
@@ -357,12 +376,14 @@ The config system uses TOML files in the `configs/` directory. To add a new expe
 
    [hyperparameters.program]
    max_instructions = 20
-   n_inputs = 2
-   n_actions = 2
 
-   [operations]
-   mutation_rate = 0.5
-   crossover_rate = 0.5
+   [[operations]]
+   name = "mutation"
+   parameters = { percent = 0.5 }
+
+   [[operations]]
+   name = "crossover"
+   parameters = { percent = 0.5 }
    ```
 
 2. **Implement the State trait and Core trait** in `crates/lgp/src/problems/xor.rs`
@@ -397,10 +418,12 @@ The config system uses TOML files in the `configs/` directory. To add a new expe
            n_generations: config.hyperparameters.n_generations,
            n_trials: config.hyperparameters.n_trials,
            seed: Some(seed),
+           n_threads: config.hyperparameters.n_threads,
            program_parameters: build_program_params(config),
        };
 
-       run_and_save::<XorEngine>(&parameters, output)
+       // 0 skips evaluation on fresh trials: XOR has no held-out data.
+       run_and_save::<XorEngine>(&parameters, output, 0)
    }
    ```
 
@@ -425,9 +448,11 @@ If your environment implements the `gym_rs::core::Env` trait, you can use the ex
 1. **Create TOML config:**
    ```toml
    # configs/your_env_lgp/default.toml
-   [experiment]
    name = "your_env_lgp"
    environment = "your_env"
+
+   [metadata]
+   version = "1.0.0"
 
    [problem]
    n_inputs = 4   # YourEnv::OBSERVATION_SIZE
@@ -436,7 +461,13 @@ If your environment implements the `gym_rs::core::Env` trait, you can use the ex
    [hyperparameters]
    population_size = 100
    n_generations = 500
-   # ... other parameters
+   n_trials = 100
+   gap = 0.5
+
+   [hyperparameters.program]
+   max_instructions = 50
+
+   # Add [[operations]] for mutation and crossover, as above
    ```
 
 2. **Add match arm in `experiment_runner.rs`:**
