@@ -15,14 +15,14 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-lgp-core = "1.6"
+lgp-core = "1.8"
 ```
 
 To enable OpenAI Gym environment support:
 
 ```toml
 [dependencies]
-lgp-core = { version = "1.6", features = ["gym"] }
+lgp-core = { version = "1.8", features = ["gym"] }
 ```
 
 ## Core Traits

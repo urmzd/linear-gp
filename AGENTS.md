@@ -10,7 +10,7 @@ Pure Rust workspace:
 
 | Package | Path | Role |
 |---------|------|------|
-| `lgp` | `crates/lgp` | Core library — traits, evolutionary engine, built-in problems |
+| `lgp-core` | `crates/lgp` | Core library — traits, evolutionary engine, built-in problems |
 | `lgp` | `crates/lgp-cli` | CLI binary for running experiments, hyperparameter search, and analysis |
 
 ### Core Traits

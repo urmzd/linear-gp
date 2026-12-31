@@ -59,6 +59,7 @@ lgp experiment iris_baseline --iterations 10
 | `-v, --verbose` | Enable debug-level logging |
 | `--log-format <FORMAT>` | Log output format: `pretty` (default), `compact`, `json` |
 | `--log-file <PATH>` | Write logs to a file instead of stdout |
+| `--format <FORMAT>` | Output format of `list` and `analyze`: `human` (default) or `json` |
 
 ## Commands
 
@@ -74,6 +75,7 @@ Runs an experiment by name. Configuration is loaded from `configs/<experiment>/d
 |--------|-------------|
 | `--config <NAME>` | Config variant to use (`default` or `optimal`) |
 | `--override <KEY=VALUE>` | Override a config parameter (repeatable) |
+| `-o, --output-dir <DIR>` | Output base directory (default: `outputs`) |
 | `--dry-run` | Print resolved config and exit |
 
 ### `lgp search [CONFIG]`
@@ -107,6 +109,14 @@ Run end-to-end pipeline: search -> run -> analyze.
 | `--n-trials <N>` | Search trials (default: 40) |
 | `--n-threads <N>` | Search threads (default: 4) |
 | `--median-trials <N>` | Runs for median (default: 10) |
+
+### `lgp update`
+
+Update `lgp` to the latest release.
+
+### `lgp version`
+
+Print the current version.
 
 ## Available Experiments
 
