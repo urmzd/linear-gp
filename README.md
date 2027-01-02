@@ -19,20 +19,10 @@
 
 ## Showcase
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="showcase/list-experiments.gif" alt="lgp list" width="400" />
-      <br />
-      <sub><b>Available Experiments</b></sub>
-    </td>
-    <td align="center">
-      <img src="showcase/run-experiment.gif" alt="lgp run" width="400" />
-      <br />
-      <sub><b>Running an Experiment</b></sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="showcase/run-experiment.gif" alt="lgp run evolves programs on the Iris data set, then the table shows the best accuracy at generation 0 and at generation 199" width="80%">
+</p>
+<p align="center"><em>Programs learn to classify Iris flowers in one run. The last line is the final generation.</em></p>
 
 ### Iris Classification: Operator Comparison
 

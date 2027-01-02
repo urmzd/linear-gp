@@ -33,9 +33,10 @@ fmt:
 check-fmt:
     cargo fmt --all -- --check
 
-# Record showcase with anyshot
+# Record the README demo from the current build. Needs anyshot 0.26 or later.
 record:
-    anyshot showme
+    cargo build --release
+    anyshot run
 
 # Quality gate: format + lint + test
 check: check-fmt lint test

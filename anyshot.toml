@@ -1,70 +1,75 @@
+# README demo. Record it again with `just record` after the output changes.
 [output]
 dir = "./showcase"
-
-[[output.formats]]
-output_type = "gif"
-[[output.formats]]
-output_type = "png"
+formats = [{ output_type = "gif" }, { output_type = "png" }]
 
 [font]
 family = "MonaspiceNe Nerd Font"
+size = 16
 
-# Scene 1: Show available experiments
-[[scenes]]
-type = "terminal"
-name = "list-experiments"
-theme = "dracula"
-cwd = "."
-cols = 64
-rows = 12
-
-[[scenes.interactions]]
-type = "type"
-text = "export PS1='$ ' PATH=\"$PWD/target/release:$PATH\" RUST_LOG=error && clear"
-speed = 1
-[[scenes.interactions]]
-type = "key"
-key = "enter"
-[[scenes.interactions]]
-type = "wait"
-duration = 500
-[[scenes.interactions]]
-type = "type"
-text = "lgp list"
-speed = 50
-[[scenes.interactions]]
-type = "key"
-key = "enter"
-[[scenes.interactions]]
-type = "wait"
-duration = 3000
-
-# Scene 2: Run a quick Iris experiment and show the final row (generation, max, mean, median, min fitness)
 [[scenes]]
 type = "terminal"
 name = "run-experiment"
 theme = "dracula"
-cwd = "."
-cols = 80
-rows = 15
+cols = 74
+rows = 20
+frame_duration = 60
+
+# Setup: a neutral prompt
+[[scenes.interactions]]
+type = "type"
+text = '''export PS1='$ ' PATH="$PWD/target/release:$PATH" RUST_LOG=error; cd "$(mktemp -d)" && cp -R "$OLDPWD/configs" . ; clear'''
+speed = 0
+hidden = true
 
 [[scenes.interactions]]
+type = "key"
+key = "enter"
+hidden = true
+
+[[scenes.interactions]]
+type = "wait"
+duration = 1500
+hidden = true
+
+# Evolve programs that classify the Iris flowers
+[[scenes.interactions]]
 type = "type"
-text = "export PS1='$ ' PATH=\"$PWD/target/release:$PATH\" RUST_LOG=error && clear"
-speed = 1
+text = "lgp run iris_crossover"
+speed = 45
+
 [[scenes.interactions]]
 type = "key"
 key = "enter"
+
 [[scenes.interactions]]
 type = "wait"
-duration = 500
+duration = 4000
+
+# Accuracy of each generation
 [[scenes.interactions]]
 type = "type"
-text = "lgp run iris_crossover && lgp analyze && tail -n1 outputs/tables/*.csv"
-speed = 30
+text = "lgp analyze"
+speed = 45
+
 [[scenes.interactions]]
 type = "key"
 key = "enter"
+
 [[scenes.interactions]]
 type = "wait"
-duration = 30000
+duration = 1800
+
+# Generation 0, then the last one
+[[scenes.interactions]]
+type = "type"
+text = "sed -n '1,2p;$p' outputs/tables/*.csv | cut -d, -f1-3 | column -ts,"
+speed = 45
+
+[[scenes.interactions]]
+type = "key"
+key = "enter"
+
+[[scenes.interactions]]
+type = "wait"
+duration = 5000
